@@ -6,7 +6,7 @@ namespace MathLib
 {
     bool isEqual(double a, double b, double tolerance)
     {
-        return abs(a - b) <= tolerance;
+        return std::abs(a - b) <= tolerance;
     }
 
     bool isPrime(int n)
@@ -44,3 +44,6 @@ namespace MathLib
 	}
 }
 
+double third_angle(double a, double b) {
+    return 180.0 - (a + b);
+}

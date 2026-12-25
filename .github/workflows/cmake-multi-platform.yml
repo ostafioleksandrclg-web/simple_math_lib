@@ -20,15 +20,19 @@ jobs:
           - os: windows-latest
             c_compiler: cl
             cpp_compiler: cl
+            cxx_flags: ""
           - os: ubuntu-latest
             c_compiler: gcc
             cpp_compiler: g++
+            cxx_flags: ""
           - os: ubuntu-latest
             c_compiler: clang
             cpp_compiler: clang++
+            cxx_flags: "-Wno-error=character-conversion -Wno-character-conversion"
           - os: macos-latest
             c_compiler: clang
             cpp_compiler: clang++
+            cxx_flags: "-Wno-error=character-conversion -Wno-character-conversion"
         exclude:
           - os: windows-latest
             c_compiler: gcc
@@ -56,6 +60,8 @@ jobs:
         -DCMAKE_CXX_COMPILER=${{ matrix.cpp_compiler }}
         -DCMAKE_C_COMPILER=${{ matrix.c_compiler }}
         -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
+        -DCMAKE_POLICY_VERSION_MINIMUM="3.5"
+        -DCMAKE_CXX_FLAGS="${{ matrix.cxx_flags }}"
         -S ${{ github.workspace }}
 
     - name: Build
