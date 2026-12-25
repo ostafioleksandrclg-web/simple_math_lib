@@ -44,3 +44,6 @@ namespace MathLib
 	}
 }
 
+double third_angle(double a, double b) {
+    return 180.0 - (a + b);
+}
