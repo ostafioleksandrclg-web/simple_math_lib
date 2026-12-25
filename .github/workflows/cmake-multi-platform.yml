@@ -28,11 +28,11 @@ jobs:
           - os: ubuntu-latest
             c_compiler: clang
             cpp_compiler: clang++
-            cxx_flags: "-Wno-error"
+            cxx_flags: "-Wno-error=character-conversion -Wno-character-conversion"
           - os: macos-latest
             c_compiler: clang
             cpp_compiler: clang++
-            cxx_flags: "-Wno-error"
+            cxx_flags: "-Wno-error=character-conversion -Wno-character-conversion"
         exclude:
           - os: windows-latest
             c_compiler: gcc
